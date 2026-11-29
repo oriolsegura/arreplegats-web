@@ -6,53 +6,21 @@ const path = require("path");
 const rootDir = path.resolve(__dirname, "..");
 const buildDir = path.join(rootDir, "build");
 const indexHtmlPath = path.join(buildDir, "index.html");
-const castellsTopPath = path.join(rootDir, "src", "data", "castells-top.json");
 const siteUrl = "https://arreplegats.cat";
 const dynamicRouteSegments = ["castells"];
 const { getRouteMeta } = require("../src/data/routeMetadata");
+const {
+  addRouteStaticContent,
+  escapeAttribute,
+  escapeHtml,
+  getCastellRoutes,
+  publicRoutes,
+} = require("./static-route-content");
 
-// Keep this list to public, stable routes that should deep-link on static hosts.
-// Utility, private, event-specific, and generated game-level routes stay on the
-// existing 404.html fallback until they are intentionally promoted.
-const publicRoutes = [
-  "/qui-som",
-  "/agenda",
-  "/assajos",
-  "/gralles-i-tabals",
-  "/vida-universitaria",
-  "/historia-de-la-colla",
-  "/llista-de-caps-de-colla",
-  "/llista-de-presidents",
-  "/els-castells-universitaris",
-  "/millors-castells",
-  "/millors-diades",
-  "/resum-historic",
-  "/llista-de-diades",
-  "/junta-directiva",
-  "/junta-tecnica",
-  "/comissio-genere-grup-treball",
-  "/patrocinadors",
-  "/fotografies",
-  "/videos",
-  "/musica",
-  "/estatuts",
-  "/reglament-regim-intern",
-  "/protocol-agressions",
-  "/jocs",
-  "/joc-castells",
-  "/sopa-de-lletres",
-  "/mots-encreuats",
-  "/memory",
-  "/penjat",
-  "/contactar",
-  "/parts-castell",
-];
-
-function getCastellRoutes() {
-  const castellsTop = JSON.parse(fs.readFileSync(castellsTopPath, "utf8"));
-
-  return Object.keys(castellsTop).map((slug) => `/castells/${slug}`);
-}
+// Public, stable routes that should deep-link on static hosts live in
+// static-route-content.js. Utility, private, event-specific, and generated
+// game-level routes stay on the existing 404.html fallback until they are
+// intentionally promoted.
 
 function getStaticRoutes() {
   const routes = [...publicRoutes];
@@ -92,17 +60,6 @@ function getCanonicalUrl(route) {
   return `${siteUrl}${route.replace(/\/?$/, "/")}`;
 }
 
-function escapeHtml(value) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
-
-function escapeAttribute(value) {
-  return escapeHtml(value).replace(/"/g, "&quot;");
-}
-
 function setRouteUrlMeta(indexHtml, route) {
   const canonicalUrl = getCanonicalUrl(route);
   const meta = getRouteMeta(route);
@@ -131,11 +88,17 @@ function main() {
   const indexHtml = fs.readFileSync(indexHtmlPath, "utf8");
   const routes = getStaticRoutes();
 
+  if (!indexHtml.includes('<div id="root"></div>')) {
+    throw new Error('build/index.html must contain an empty <div id="root"></div>.');
+  }
+
   for (const route of routes) {
     const outputPath = getOutputPath(route);
     fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-    fs.writeFileSync(outputPath, setRouteUrlMeta(indexHtml, route));
+    fs.writeFileSync(outputPath, addRouteStaticContent(setRouteUrlMeta(indexHtml, route), route));
   }
+
+  fs.writeFileSync(indexHtmlPath, addRouteStaticContent(indexHtml, "/"));
 
   console.log(`Generated ${routes.length} static route entrypoints.`);
 }
