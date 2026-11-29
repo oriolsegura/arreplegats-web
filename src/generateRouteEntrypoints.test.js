@@ -79,7 +79,7 @@ describe("route entrypoint metadata", () => {
     for (const meta of Object.values(routeMeta.routes)) {
       expect(meta.title.length).toBeGreaterThanOrEqual(30);
       expect(meta.title.length).toBeLessThanOrEqual(60);
-      expect(meta.description.length).toBeGreaterThanOrEqual(80);
+      expect(meta.description.length).toBeGreaterThanOrEqual(100);
       expect(meta.description.length).toBeLessThanOrEqual(165);
     }
   });

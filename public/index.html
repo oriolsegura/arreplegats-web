@@ -77,7 +77,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
     <style>
-      .azu-noscript {
+      .azu-noscript,
+      .azu-static-fallback {
         max-width: 960px;
         margin: 1rem auto 0;
         padding: 1rem 1.25rem 0;
@@ -86,8 +87,17 @@
         line-height: 1.55;
       }
 
-      .azu-noscript a {
+      .azu-noscript a,
+      .azu-static-fallback a {
         color: #8a1538;
+      }
+
+      .azu-static-fallback ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        padding: 0;
+        list-style: none;
       }
     </style>
     <title>Arreplegats de la Zona Universitària | Colla Castellera</title>
