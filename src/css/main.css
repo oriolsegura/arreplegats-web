@@ -1028,6 +1028,83 @@ Castell Card
 	transform: none;
 }
 
+.castell-destacat {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	gap: 2rem;
+	align-items: center;
+	margin-bottom: 2.5rem;
+	background-color: var(--primary-600);
+	color: var(--white);
+}
+
+.castell-destacat img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 4;
+	object-fit: cover;
+}
+
+.castell-destacat-text {
+	padding: 2rem 2rem 2rem 0;
+}
+
+.castell-destacat h2 {
+	font-family: 'Montserrat';
+	color: var(--white);
+	margin: 0 0 1rem 0;
+}
+
+.castell-destacat p {
+	color: var(--white);
+}
+
+.castell-destacat a {
+	display: inline-block;
+	color: var(--black);
+	background-color: var(--white);
+	padding: 2px 8px;
+	margin-top: 0.5rem;
+}
+
+@media screen and (max-width: 800px) {
+	.castell-destacat {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+
+	.castell-destacat-text {
+		padding: 1.5rem;
+	}
+}
+
+.top-figure {
+	float: left;
+	max-width: 40%;
+	margin: 0 20px 10px 0;
+}
+
+.top-figure .top-img {
+	float: none;
+	max-width: 100%;
+	margin: 0;
+}
+
+.top-img-caption {
+	font-size: 0.85rem;
+	color: var(--grey-500, #666);
+	margin-top: 0.5rem;
+}
+
+@media screen and (max-width: 800px) {
+	.top-figure {
+		float: none;
+		max-width: unset;
+		margin: 0 0 10px 0;
+	}
+}
+
 /*
 =============== 
 Error 404

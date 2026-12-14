@@ -23,6 +23,7 @@ class Home extends Component {
 							return <CastellCard
 								name={e.name}
 								link={e.link}
+								webp={e.webp}
 								notation={e.notation}
 								key={i}
 							/>
