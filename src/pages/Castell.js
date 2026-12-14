@@ -73,12 +73,19 @@ class Castell extends Component {
 						}
 					</div>
 				</div></>
-				: <img className="top-img" src={data.link} alt={data.name} />}
+				: <figure className="top-figure">
+					<picture>
+						{data.webp && <source srcSet={data.webp} type="image/webp" />}
+						<img className="top-img" src={data.link} alt={data.caption || data.name} />
+					</picture>
+					{data.caption && <figcaption className="top-img-caption">{data.caption}</figcaption>}
+				</figure>}
 				{
 					data.text.map((e, i) => {
 						return <p key={`par-${i}`}>{e}</p>;
 					})
 				}
+				{data.sigac && <p><a href={data.sigac} target="_blank" rel="noreferrer">Totes les vegades que l'hem fet, al SIGAC</a></p>}
 			</section>
 		</>);
 	}

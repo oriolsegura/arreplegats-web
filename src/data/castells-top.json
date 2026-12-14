@@ -1,4 +1,18 @@
 {
+	"3d8sf": {
+		"name": "3 de 8 sense folre",
+		"notation": "3d8sf",
+		"link": "/images/3d8sf-arreplegats-2025.jpg",
+		"webp": "/images/3d8sf-arreplegats-2025.webp",
+		"destacat": true,
+		"caption": "Primer 3 de 8 sense folre carregat, a la diada del XXXè Aniversari, el 18 de desembre de 2025",
+		"sigac": "https://sigac.cat/colles/1/estrenes/3d8sf",
+		"text": [
+			"El 18 de desembre del 2025, a la diada del nostre XXXè Aniversari a la Facultat de Biologia de la UB, vam carregar el primer 3 de 8 sense folre de la història dels castells universitaris. Ens va sortir al primer intent, en segona ronda.",
+			"Va ser una actuació rodona: a primera ronda vam descarregar el 4 de 8, a tercera el 3 de 8 amb folre, i vam tancar la diada amb un vano de 5.",
+			"Sense el folre que reforça el segon pis, tot el pes del tronc recau directament sobre la pinya. Som la primera colla universitària que l'ha fet."
+		]
+	},
 	"Td8fm": {
 		"name": "Torre de 8 amb folre i manilles",
 		"notation": "Td8fm",
@@ -65,7 +79,6 @@
 			"L'11 de maig de 2024 el vam portar a plaça i vam descarregar-lo per primera vegada en la història dels castells universitaris.",
 			"Es dona la curiositat que era el segon que es veia en tota la història del món casteller, després que Sagals d'Osona van descarregar el primer —i fins aleshores, únic— per la Festa Major de Vic el 2011."
 		]
-	
 	},
 	"3d7s": {
 		"name": "3 de 7 per sota",

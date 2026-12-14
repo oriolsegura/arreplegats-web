@@ -7,7 +7,7 @@ const optimizedCardImages = {
 
 class CastellCard extends Component {
 	render() {
-		const backgroundImage = optimizedCardImages[this.props.link] || this.props.link;
+		const backgroundImage = this.props.webp || optimizedCardImages[this.props.link] || this.props.link;
 
 		return (
 			<div className="castell-card" style={{backgroundImage: `url(${backgroundImage})`}}>
