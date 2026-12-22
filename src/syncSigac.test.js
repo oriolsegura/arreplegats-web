@@ -1,7 +1,7 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { buildHeaders, buildHistorialUrl, validateHistorial, syncSigac } = require("../scripts/sync-sigac");
+const { buildHeaders, buildHistorialUrl, exitCode, validateHistorial, syncSigac } = require("../scripts/sync-sigac");
 
 const historial = {
 	colla: { id: 1, nom: "Arreplegats de la Zona Universitària", nom_curt: "Arreplegats", url: "https://sigac.cat/colles/1" },
@@ -51,6 +51,7 @@ describe("sync-sigac", () => {
 
 	test("rejects answers without actuacions", () => {
 		expect(() => validateHistorial({ colla: {} })).toThrow();
+		expect(() => validateHistorial({ ...historial, actuacions: [] })).toThrow();
 		expect(validateHistorial(historial)).toBe(historial);
 	});
 
@@ -86,6 +87,14 @@ describe("sync-sigac", () => {
 
 		expect(result).toBe("failed");
 		expect(fs.readFileSync(output, "utf8")).toBe("{\"vell\":true}");
+	});
+
+	test("only fails the build when the sync is mandatory", () => {
+		expect(exitCode("failed", [])).toBe(0);
+		expect(exitCode("skipped", [])).toBe(0);
+		expect(exitCode("updated", ["--obligatori"])).toBe(0);
+		expect(exitCode("failed", ["--obligatori"])).toBe(1);
+		expect(exitCode("skipped", ["--obligatori"])).toBe(1);
 	});
 
 	test("never prints the token when the request fails", async () => {

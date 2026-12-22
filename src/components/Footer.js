@@ -46,6 +46,9 @@ class Footer extends Component {
 						alt="Universitat Politècnica de Catalunya"
 						 />
 				</div>
+				<p className="footer-credit">
+					Dades del <a href="https://sigac.cat/colles/1" target="_blank" rel="noreferrer">SiGAC</a>, un projecte mantingut per l'<a href="https://aletacastellera.cat" target="_blank" rel="noreferrer">Aleta</a>
+				</p>
 			</footer>
 		);
 	}

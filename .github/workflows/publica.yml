@@ -1,0 +1,76 @@
+name: Publica la web
+
+# Cada matinada torna a fer el build amb les dades del SiGAC i el publica a la branca gh-pages,
+# com «npm run deploy». També es pot llançar a mà: Actions > Publica la web > Run workflow.
+on:
+  schedule:
+    - cron: "37 4 * * *" # UTC: les 5.37 a l'hivern i les 6.37 a l'estiu
+  workflow_dispatch:
+
+permissions:
+  contents: write # push a gh-pages
+  pages: write # demanar el build de GitHub Pages
+
+concurrency:
+  group: publica-la-web
+
+jobs:
+  publica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Si falla, l'execució s'atura aquí i la web es queda com estava, amb les dades de l'última
+      # publicació: la còpia del repositori pot ser més antiga que la que hi ha en línia.
+      - name: Sincronitza les dades del SiGAC
+        run: npm run sync-sigac -- --obligatori
+        env:
+          SIGAC_API_TOKEN: ${{ secrets.SIGAC_API_TOKEN }}
+
+      - name: Tests
+        run: npm test -- --watchAll=false
+
+      # El prebuild no té el token i conserva les dades que s'acaben de sincronitzar
+      - name: Build
+        run: npm run build
+
+      # GitHub Pages treu el domini del fitxer CNAME de gh-pages: sense ell, la web el perdria
+      - name: Comprova que el build conserva el domini
+        run: grep -qx 'arreplegats.cat' build/CNAME
+
+      - name: Publica a gh-pages
+        run: |
+          git remote set-url origin "https://git:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          npx gh-pages -d build -m "Publicació automàtica" -u "github-actions-bot <support+actions@github.com>"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Un push fet amb el GITHUB_TOKEN no engega el build de GitHub Pages: s'ha de demanar
+      - name: Demana el build de GitHub Pages
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Comprova que arreplegats.cat té les dades noves
+        run: |
+          esperada=$(jq -r .sincronitzat_at build/data/sigac-historial.json)
+          for i in $(seq 1 40); do
+            publicada=$(curl -fsS "https://arreplegats.cat/data/sigac-historial.json?v=${GITHUB_RUN_ID}-${i}" | jq -r .sincronitzat_at || true)
+            if [ "$publicada" = "$esperada" ]; then
+              echo "Publicada amb les dades de $esperada."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::Al cap de deu minuts, arreplegats.cat encara té les dades de «$publicada»."
+          exit 1
