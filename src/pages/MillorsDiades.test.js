@@ -34,7 +34,7 @@ afterEach(() => {
 });
 
 describe("MillorsDiades", () => {
-	test("ranks the diades by SIGAC's points, the XXX Aniversari first", async () => {
+	test("ranks the diades by SiGAC's points, the XXX Aniversari first", async () => {
 		render(<MillorsDiades />);
 
 		const link = await screen.findByRole("link", { name: "XXX Aniversari dels Arreplegats de la ZU" });

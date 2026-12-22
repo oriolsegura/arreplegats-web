@@ -37,7 +37,7 @@ async function renderLoaded() {
 }
 
 describe("LlistaDeDiades", () => {
-	test("finds the diades with a castell, linked to the SIGAC", async () => {
+	test("finds the diades with a castell, linked to the SiGAC", async () => {
 		await renderLoaded();
 
 		fireEvent.change(screen.getByLabelText("Des de:"), { target: { value: "1995-09-01" } });

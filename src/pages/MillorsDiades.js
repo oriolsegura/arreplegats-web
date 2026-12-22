@@ -21,7 +21,7 @@ class MillorsDiades extends Component {
 		const capcalera = <>
 			<h2>Millors Diades</h2>
 			<p>
-				Les puntuacions són les del <a href={PUNTUACIONS_URL} target="_blank" rel="noreferrer">SIGAC</a>: els tres millors castells i el millor pilar de cada actuació, amb la taula de puntuacions actual. En negreta, els castells que puntuen.
+				Les puntuacions són les del <a href={PUNTUACIONS_URL} target="_blank" rel="noreferrer">SiGAC</a>: els tres millors castells i el millor pilar de cada actuació, amb la taula de puntuacions actual. En negreta, els castells que puntuen.
 			</p>
 			<h4>Top 100</h4>
 			<p>

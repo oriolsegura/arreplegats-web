@@ -1,9 +1,9 @@
-// Història de la colla segons el SIGAC (sigac.cat): la instantània que scripts/sync-sigac.js
+// Història de la colla segons el SiGAC (sigac.cat): la instantània que scripts/sync-sigac.js
 // desa a public/data/ en fer el build, perquè el token de l'API no arribi mai al navegador.
 
 export const SIGAC_HISTORIAL_PATH = "/data/sigac-historial.json";
 
-// Castells que el SIGAC no puntua tal com els fem nosaltres (castells simultanis)
+// Castells que el SiGAC no puntua tal com els fem nosaltres (castells simultanis)
 const PUNTS_PROPIS = {
 	"3d7+4d7": 2301,
 };
@@ -134,7 +134,7 @@ export function diadesLlista(historial) {
 	});
 }
 
-// «3d8sfC», «id2d8fm»… del SIGAC, escrits com a la web
+// «3d8sfC», «id2d8fm»… del SiGAC, escrits com a la web
 export function toWebNotationWithResult(notacio) {
 	const [, prefix = "", castell, carregat = ""] = notacio.match(/^(id|i)?(.+?)(C)?$/);
 	return prefix + toWebNotation(castell) + carregat;

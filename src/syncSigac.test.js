@@ -37,7 +37,7 @@ function fakeFetch(body, status = 200) {
 }
 
 describe("sync-sigac", () => {
-	test("asks the SIGAC for the colla's historial with the token in the header, never in the URL", async () => {
+	test("asks the SiGAC for the colla's historial with the token in the header, never in the URL", async () => {
 		expect(buildHistorialUrl("https://sigac.cat/api/", 1)).toBe("https://sigac.cat/api/colles/1/historial");
 		expect(buildHeaders("secret")).toMatchObject({ Authorization: "Bearer secret" });
 
@@ -67,7 +67,7 @@ describe("sync-sigac", () => {
 		expect(JSON.parse(written)).toMatchObject({ ...historial, sincronitzat_at: "2026-12-14T12:00:00.000Z" });
 	});
 
-	test("keeps the current snapshot without a token, and does not call the SIGAC", async () => {
+	test("keeps the current snapshot without a token, and does not call the SiGAC", async () => {
 		const output = tempOutput();
 		fs.writeFileSync(output, "{\"vell\":true}");
 		const fetchImpl = fakeFetch(historial);
@@ -79,7 +79,7 @@ describe("sync-sigac", () => {
 		expect(fs.readFileSync(output, "utf8")).toBe("{\"vell\":true}");
 	});
 
-	test("keeps the current snapshot when the SIGAC fails", async () => {
+	test("keeps the current snapshot when the SiGAC fails", async () => {
 		const output = tempOutput();
 		fs.writeFileSync(output, "{\"vell\":true}");
 

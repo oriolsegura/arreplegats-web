@@ -46,7 +46,7 @@ function renderPage() {
 }
 
 describe("ResumHistoric", () => {
-	test("reads the SIGAC snapshot from the same site", async () => {
+	test("reads the SiGAC snapshot from the same site", async () => {
 		renderPage();
 
 		await screen.findByText("3d8sf");
@@ -61,7 +61,7 @@ describe("ResumHistoric", () => {
 		expect(screen.getByText("4d8").closest(".resum-card")).toHaveTextContent("2");
 		expect(screen.getByText("Pd4")).toBeInTheDocument();
 		expect(screen.getByText("Castells de 8 i amb manilles")).toBeInTheDocument();
-		expect(screen.getByRole("link", { name: "arxiu casteller del SIGAC" })).toHaveAttribute("href", "https://sigac.cat/colles/1");
+		expect(screen.getByRole("link", { name: "arxiu casteller del SiGAC" })).toHaveAttribute("href", "https://sigac.cat/colles/1");
 	});
 
 	test("filters by temporada", async () => {
