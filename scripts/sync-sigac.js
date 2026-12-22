@@ -5,6 +5,7 @@
 // (prebuild) amb el token de l'API de la web, que només viu a l'entorn de qui fa el build:
 //   SIGAC_API_TOKEN=... npm run deploy
 // Sense token, o si el SIGAC no respon, es manté la instantània que ja hi ha al repositori.
+// Amb --obligatori (la publicació automàtica, .github/workflows/publica.yml) això és un error.
 
 const fs = require("fs");
 const path = require("path");
@@ -25,6 +26,9 @@ function buildHeaders(token) {
 function validateHistorial(historial) {
   if (!historial || typeof historial !== "object" || !Array.isArray(historial.actuacions) || !historial.colla) {
     throw new Error("La resposta del SIGAC no té la forma esperada (colla i actuacions).");
+  }
+  if (historial.actuacions.length === 0) {
+    throw new Error("La resposta del SIGAC no té cap actuació.");
   }
   return historial;
 }
@@ -64,13 +68,24 @@ async function syncSigac({
   }
 }
 
+// El codi de sortida: només falla si la sincronització era obligatòria i no s'ha fet
+function exitCode(result, args) {
+  return args.includes("--obligatori") && result !== "updated" ? 1 : 0;
+}
+
 if (require.main === module) {
-  syncSigac();
+  syncSigac().then((result) => {
+    process.exitCode = exitCode(result, process.argv.slice(2));
+    if (process.exitCode) {
+      console.error("::error::No s'han pogut sincronitzar les dades del SiGAC: la web no es publica.");
+    }
+  });
 }
 
 module.exports = {
   buildHeaders,
   buildHistorialUrl,
+  exitCode,
   validateHistorial,
   syncSigac,
 };
