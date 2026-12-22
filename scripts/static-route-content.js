@@ -10,6 +10,10 @@ const siteUrl = "https://arreplegats.cat";
 const organizationName = "Arreplegats de la Zona Universitària";
 const castellsTopPath = path.join(__dirname, "..", "src", "data", "castells-top.json");
 
+// El mateix crèdit que el peu de la web (src/components/Footer.js)
+const dataCredit =
+  '<p>Dades del <a href="https://sigac.cat/colles/1">SiGAC</a>, un projecte mantingut per l\'<a href="https://aletacastellera.cat">Aleta</a>.</p>';
+
 // Public, stable routes that get their own static entrypoint (see generate-route-entrypoints.js).
 const publicRoutes = [
   "/qui-som",
@@ -114,6 +118,7 @@ function renderRouteFallback(route) {
     "<h2>Fitxes de castells</h2>",
     renderLinkList(getCastellRoutes(), route),
     "</nav>",
+    dataCredit,
     "</main>",
   ].join("");
 }

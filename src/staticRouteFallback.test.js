@@ -45,6 +45,15 @@ describe("static route fallback (crawlers without JavaScript)", () => {
 		}
 	});
 
+	test("credits the SiGAC and Aleta on every page", () => {
+		for (const route of ["/", ...getStaticRoutes()]) {
+			const html = renderRouteFallback(route);
+
+			expect(getLinks(html)).toEqual(expect.arrayContaining(["https://sigac.cat/colles/1", "https://aletacastellera.cat"]));
+			expect(html.replace(/<[^>]+>/g, "")).toContain("Dades del SiGAC, un projecte mantingut per l'Aleta");
+		}
+	});
+
 	test("has enough words to not be a thin page", () => {
 		expect(countWords(renderRouteFallback("/penjat"))).toBeGreaterThanOrEqual(100);
 	});

@@ -123,7 +123,7 @@ html {
 	--page-width: 80vw;
 	--mobile-width: 95vw;
 	--navbar-height: 5rem;
-	--footer-height: 10rem;
+	--footer-height: 12rem;
 
 	/* box shadow*/
 	--shadow-1: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
@@ -778,6 +778,20 @@ Footer
 }
 .universities img:last-of-type {
 	margin-right: 0;
+}
+
+.footer-credit {
+	margin: 1rem 1rem 0;
+	color: var(--grey-400);
+	font-size: 0.75rem;
+	user-select: text;
+}
+.footer-credit a {
+	color: inherit;
+	text-decoration: underline;
+}
+.footer-credit a:hover {
+	color: var(--white);
 }
 
 /*
