@@ -76,7 +76,7 @@ class HistoriaDeLaColla extends Component {
 					La següent temporada els Arreplegats vam seguir escrivint la història dels castells. El maig de 2015, en la nostra 20a Diada, vam descarregar el primer <NavLink to="/castells/9d7/">9 de 7</NavLink> universitari, que ningú no va tornar a intentar fins que nosaltres mateixos el vam descarregar de nou el maig del 2026, en la 31a Diada.
 				</p>
 				<p>
-					Aquests anys vam dominar tots els grans castells. Podíem fer, amb relativa facilitat, els castells més complicats del món casteller universitari, castells que ningú ha pogut igualar encara. Vam passejar per tot arreu els ja esmentats <NavLink to="/castells/3d8f/">3 de 8 amb folre</NavLink>, <NavLink to="/castells/3d7s/">3 de 7 per sota</NavLink>, <NavLink to="/castells/5d7/">5 de 7</NavLink>, i <NavLink to="/castells/4d8/">4 de 8</NavLink> demostrant el nostre domini per totes les places on passàvem.
+					Aquests anys vam dominar tots els grans castells. Podíem fer, amb relativa facilitat, els castells més complicats del món casteller universitari, castells que aleshores no feia cap altra colla universitària. Vam passejar per tot arreu els ja esmentats <NavLink to="/castells/3d8f/">3 de 8 amb folre</NavLink>, <NavLink to="/castells/3d7s/">3 de 7 per sota</NavLink>, <NavLink to="/castells/5d7/">5 de 7</NavLink>, i <NavLink to="/castells/4d8/">4 de 8</NavLink> demostrant el nostre domini per totes les places on passàvem.
 				</p>
 				<p>
 					Aquesta època gloriosa va assolir el seu punt més àlgid el 5 de maig del 2016, on vam ajuntar el <NavLink to="/castells/3d8f/">3 de 8 amb folre</NavLink>, el <NavLink to="/castells/4d8/">4 de 8</NavLink>, i vam carregar la inèdita <NavLink to="/castells/Td8fm/">torre de 8 amb folre i manilles</NavLink> en una diada històrica.
@@ -93,7 +93,10 @@ class HistoriaDeLaColla extends Component {
 					En reprendre l'activitat castellera després del confinament, hi havia molta feina a fer. Renovació, formació, recaptació de nous castellers, etc. Va ser un procés llarg, però no per això el vam encarar amb menys il·lusió.
 				</p>
 				<p>
-					La diada més important des d'aleshores ha estat el nostre 27è Aniversari, el 22 de desembre de 2022. Després d'una gran temporada amb molta formació, vam poder conrear els fruits de tota la feina feta, i vam fer-hi el primer <NavLink to="/castells/5d7/">5 de 7</NavLink> universitari post-COVID, el primer <NavLink to="/castells/3d8f/">3 de 8 amb folre</NavLink> universitari post-COVID, la nostra quarta torre de 7 amb folre de la temporada, i hi vam carregar el <NavLink to="/castells/Pd7fm/">pilar de 7 amb folre i manilles</NavLink>. Aquest pilar no només representava les primeres manilles universitàries post-COVID, sinó que també ens va convertir en la sisena colla global en fer unes manilles després de la pandèmia.
+					La primera gran diada de la represa va ser el nostre 27è Aniversari, el 22 de desembre de 2022. Després d'una gran temporada amb molta formació, vam poder conrear els fruits de tota la feina feta, i vam fer-hi el primer <NavLink to="/castells/5d7/">5 de 7</NavLink> universitari post-COVID, el primer <NavLink to="/castells/3d8f/">3 de 8 amb folre</NavLink> universitari descarregat post-COVID, la nostra quarta torre de 7 amb folre de la temporada, i hi vam carregar el <NavLink to="/castells/Pd7fm/">pilar de 7 amb folre i manilles</NavLink>. Aquest pilar no només representava les primeres manilles universitàries post-COVID, sinó que també ens va convertir en la sisena colla global en fer unes manilles després de la pandèmia.
+				</p>
+				<p>
+					Des d'aleshores hem anat encara més amunt. El desembre del 2025, pel nostre 30è Aniversari, vam carregar el primer <NavLink to="/castells/3d8sf/">3 de 8 sense folre</NavLink> universitari, i el 7 de maig del 2026, en la 31a Diada, vam fer la millor actuació de la nostra història fins aleshores: <NavLink to="/castells/3d8f/">3 de 8 amb folre</NavLink>, <NavLink to="/castells/9d7/">9 de 7</NavLink>, <NavLink to="/castells/4d8/">4 de 8</NavLink> i <NavLink to="/castells/Pd7fm/">pilar de 7 amb folre i manilles</NavLink> carregat.
 				</p>
 			</section>
 		</>);
