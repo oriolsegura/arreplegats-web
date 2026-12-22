@@ -168,7 +168,7 @@ describe("millorsDiades", () => {
 		})),
 	};
 
-	test("ranks the actuacions with points by SIGAC's score, best first", () => {
+	test("ranks the actuacions with points by SiGAC's score, best first", () => {
 		const diades = millorsDiades(ambPunts);
 
 		expect(diades.map(d => d.edicio)).toEqual([722, 300]);

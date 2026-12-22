@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 
-// Desa la història de la colla segons el SIGAC (sigac.cat) a public/data/sigac-historial.json,
+// Desa la història de la colla segons el SiGAC (sigac.cat) a public/data/sigac-historial.json,
 // d'on la llegeixen el resum històric i la llista de diades. S'executa abans de cada build
 // (prebuild) amb el token de l'API de la web, que només viu a l'entorn de qui fa el build:
 //   SIGAC_API_TOKEN=... npm run deploy
-// Sense token, o si el SIGAC no respon, es manté la instantània que ja hi ha al repositori.
+// Sense token, o si el SiGAC no respon, es manté la instantània que ja hi ha al repositori.
 // Amb --obligatori (la publicació automàtica, .github/workflows/publica.yml) això és un error.
 
 const fs = require("fs");
 const path = require("path");
 
 const DEFAULT_API_URL = "https://sigac.cat/api";
-const COLLA_ID = 1; // Arreplegats de la Zona Universitària al SIGAC
+const COLLA_ID = 1; // Arreplegats de la Zona Universitària al SiGAC
 const DEFAULT_OUTPUT = path.join(__dirname, "..", "public", "data", "sigac-historial.json");
 
 function buildHistorialUrl(apiUrl, collaId) {
@@ -25,10 +25,10 @@ function buildHeaders(token) {
 
 function validateHistorial(historial) {
   if (!historial || typeof historial !== "object" || !Array.isArray(historial.actuacions) || !historial.colla) {
-    throw new Error("La resposta del SIGAC no té la forma esperada (colla i actuacions).");
+    throw new Error("La resposta del SiGAC no té la forma esperada (colla i actuacions).");
   }
   if (historial.actuacions.length === 0) {
-    throw new Error("La resposta del SIGAC no té cap actuació.");
+    throw new Error("La resposta del SiGAC no té cap actuació.");
   }
   return historial;
 }
@@ -42,7 +42,7 @@ async function syncSigac({
   log = console,
 } = {}) {
   if (!token) {
-    log.warn("SIGAC: sense SIGAC_API_TOKEN, es manté la instantània actual.");
+    log.warn("SiGAC: sense SIGAC_API_TOKEN, es manté la instantània actual.");
     return "skipped";
   }
 
@@ -51,7 +51,7 @@ async function syncSigac({
       headers: buildHeaders(token),
     });
     if (!response.ok) {
-      throw new Error(`el SIGAC ha respost ${response.status}`);
+      throw new Error(`el SiGAC ha respost ${response.status}`);
     }
 
     const historial = validateHistorial(await response.json());
@@ -59,11 +59,11 @@ async function syncSigac({
 
     fs.mkdirSync(path.dirname(output), { recursive: true });
     fs.writeFileSync(output, JSON.stringify(snapshot) + "\n");
-    log.log(`SIGAC: ${historial.actuacions.length} actuacions desades a ${path.relative(process.cwd(), output)}.`);
+    log.log(`SiGAC: ${historial.actuacions.length} actuacions desades a ${path.relative(process.cwd(), output)}.`);
     return "updated";
   } catch (error) {
     const message = String(error.message).split(token).join("***");
-    log.warn(`SIGAC: no s'ha pogut actualitzar (${message}); es manté la instantània actual.`);
+    log.warn(`SiGAC: no s'ha pogut actualitzar (${message}); es manté la instantània actual.`);
     return "failed";
   }
 }

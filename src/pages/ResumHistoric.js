@@ -110,7 +110,7 @@ class ResumHistoric extends Component {
 				</div>
 
 				<p className="font-dades">
-					Dades de l'<a href={historial.colla.url} target="_blank" rel="noreferrer">arxiu casteller del SIGAC</a>
+					Dades de l'<a href={historial.colla.url} target="_blank" rel="noreferrer">arxiu casteller del SiGAC</a>
 					{sincronitzat && <>, actualitzades el {sincronitzat}</>}.
 				</p>
 			</section>

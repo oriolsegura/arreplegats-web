@@ -85,7 +85,7 @@ class Castell extends Component {
 						return <p key={`par-${i}`}>{e}</p>;
 					})
 				}
-				{data.sigac && <p><a href={data.sigac} target="_blank" rel="noreferrer">Totes les vegades que l'hem fet, al SIGAC</a></p>}
+				{data.sigac && <p><a href={data.sigac} target="_blank" rel="noreferrer">Totes les vegades que l'hem fet, al SiGAC</a></p>}
 			</section>
 		</>);
 	}
