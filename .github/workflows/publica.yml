@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: write # push a gh-pages
-  pages: write # demanar el build de GitHub Pages
 
 concurrency:
   group: publica-la-web
@@ -55,12 +54,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Un push fet amb el GITHUB_TOKEN no engega el build de GitHub Pages: s'ha de demanar
-      - name: Demana el build de GitHub Pages
-        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
+      # El push a gh-pages engega el build de GitHub Pages, encara que la documentació digui que amb
+      # el GITHUB_TOKEN no: si mai deixés de fer-ho, aquest pas fallaria
       - name: Comprova que arreplegats.cat té les dades noves
         run: |
           esperada=$(jq -r .sincronitzat_at build/data/sigac-historial.json)
