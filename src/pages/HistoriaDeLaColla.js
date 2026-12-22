@@ -73,7 +73,7 @@ class HistoriaDeLaColla extends Component {
 			<section className="historia">
 				<h5>L'època d'or</h5>
 				<p>
-					La següent temporada els Arreplegats vam seguir escrivint la història dels castells. El maig de 2015, en la nostra 20a Diada, vam descarregar el primer <NavLink to="/castells/9d7/">9 de 7</NavLink> universitari que mai ningú ha tornat a intentar.
+					La següent temporada els Arreplegats vam seguir escrivint la història dels castells. El maig de 2015, en la nostra 20a Diada, vam descarregar el primer <NavLink to="/castells/9d7/">9 de 7</NavLink> universitari, que ningú no va tornar a intentar fins que nosaltres mateixos el vam descarregar de nou el maig del 2026, en la 31a Diada.
 				</p>
 				<p>
 					Aquests anys vam dominar tots els grans castells. Podíem fer, amb relativa facilitat, els castells més complicats del món casteller universitari, castells que ningú ha pogut igualar encara. Vam passejar per tot arreu els ja esmentats <NavLink to="/castells/3d8f/">3 de 8 amb folre</NavLink>, <NavLink to="/castells/3d7s/">3 de 7 per sota</NavLink>, <NavLink to="/castells/5d7/">5 de 7</NavLink>, i <NavLink to="/castells/4d8/">4 de 8</NavLink> demostrant el nostre domini per totes les places on passàvem.

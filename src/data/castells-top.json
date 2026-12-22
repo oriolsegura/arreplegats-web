@@ -25,9 +25,10 @@
 		"name": "Pilar de 7 amb folre i manilles",
 		"notation": "Pd7fm",
 		"link": "/images/pd7fm-2018.jpg",
+		"sigac": "https://sigac.cat/colles/1/estrenes/pd7fm",
 		"text": [
 			"Descarregat per primer cop el maig del 2013 després d'haver-li fet l'aleta el 2010, el pilar de 7 amb folre i manilles va suposar una gran sorpresa pel món casteller, que veia les primeres manilles del món casteller universitari.",
-			"Després d'allò, hem descarregat aquest pilar un total de quatre cops, havent-lo deixat en carregat també en quatre ocasions.",
+			"Després d'allò l'hem tornat a descarregar i a carregar unes quantes vegades més.",
 			"En la diada del nostre 27è Aniversari, el 22 de desembre del 2022, vam portar aquest castell per primer cop en ronda de pilars i el vam aconseguir carregat. Eren també les segones manilles de la història en un tram d'hivern.",
 			"Aquella mateixa temporada, 2022-23, el món universitari va veure, per primer cop, més d'una aleta de pilar emmanillat. El vam fer en fins a tres ocasions: dos carregats, i un descarregat. Amb aquell últim pilar descarregat vam esdevenir la quarta colla del món en tornar a descarregar manilles després de la represa de la COVID-19 només de darrera dels Castellers de Vilafranca, la Colla Vella dels Xiquets de Valls, i els Minyons de Terrassa."
 		]
@@ -67,16 +68,18 @@
 		"name": "9 de 7",
 		"notation": "9d7",
 		"link": "/images/9d7-arreplegats_2.jpg",
+		"sigac": "https://sigac.cat/colles/1/estrenes/9d7",
 		"text": [
-			"Descarregat, a la primera, el 7 de maig del 2015, en la 20a Diada de la colla. No s'ha tornat a intentar."
+			"El vam descarregar, a la primera, el 7 de maig del 2015, en la 20a Diada de la colla. No el vam tornar a provar fins onze anys després, el 7 de maig del 2026, en la 31a Diada: després d'un intent a segona ronda, el vam descarregar a tercera."
 		]
 	},
 	"4d7s": {
 		"name": "4 de 7 per sota",
 		"notation": "4d7s",
 		"link": "/images/4d7ps-arreplegats.png",
+		"sigac": "https://sigac.cat/colles/1/estrenes/4d7s",
 		"text": [
-			"L'11 de maig de 2024 el vam portar a plaça i vam descarregar-lo per primera vegada en la història dels castells universitaris.",
+			"El 9 de maig de 2024 el vam portar a plaça i vam descarregar-lo per primera vegada en la història dels castells universitaris.",
 			"Es dona la curiositat que era el segon que es veia en tota la història del món casteller, després que Sagals d'Osona van descarregar el primer —i fins aleshores, únic— per la Festa Major de Vic el 2011."
 		]
 	},
@@ -84,8 +87,9 @@
 		"name": "3 de 7 per sota",
 		"notation": "3d7s",
 		"link": "/images/3d7ps-arreplegats.png",
+		"sigac": "https://sigac.cat/colles/1/estrenes/3d7s",
 		"text": [
-			"El 8 de maig del 2009 descarregàvem per primera vegada aquest castell. L'hem repetit en fins a set ocasions, tot i ser l'única colla universitaria que l'ha fet."
+			"El 8 de maig del 2009 descarregàvem per primera vegada aquest castell. Des d'aleshores l'hem repetit en diverses temporades, i som l'única colla universitària que l'ha fet."
 		]
 	},
 	"3d7+4d7": {
@@ -100,8 +104,9 @@
 		"name": "10 de 7",
 		"notation": "10d7",
 		"link": "/images/10d7-arreplegats.jpeg",
+		"sigac": "https://sigac.cat/colles/1/estrenes/10d7",
 		"text": [
-			"L'11 de maig de 2024 el vam portar a plaça i vam descarregar-lo per primera vegada en la història dels castells universitaris.",
+			"El 9 de maig de 2024 el vam portar a plaça i vam descarregar-lo per primera vegada en la història dels castells universitaris.",
 			"És un castell que necessita molta massa social i molta gent assajada per cada posició ja que necessites 10 baixos, 20 crosses, 10 agulles, 10 contraforts, 20 laterals, 10 primeres mans, 10 segons, 10 terços, 10 quarts, 6 dosos, 3 acotxadores, 1 enxaneta, 4 vents i tots els respectius següents cordons."
 		]
 	},
@@ -109,8 +114,9 @@
 		"name": "5 de 7",
 		"notation": "5d7",
 		"link": "/images/5d7-arreplegats.png",
+		"sigac": "https://sigac.cat/colles/1/estrenes/5d7",
 		"text": [
-			"Va ser descarregat per primer cop el 7 de maig del 2004. Des d'aleshores l'hem fet un total de 30 ocasions, i mai l'hem deixat en carregat!"
+			"Va ser descarregat per primer cop el 7 de maig del 2004. Des d'aleshores ha estat un dels nostres castells més habituals, i mai l'hem deixat en carregat!"
 		]
 	},
 	"Vd6f": {
