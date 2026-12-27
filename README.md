@@ -17,3 +17,9 @@ SIGAC_API_TOKEN=el-token-de-la-web npm run deploy
 ```
 
 Sense `SIGAC_API_TOKEN`, o si el SiGAC no respon, aquest build continua amb la instantània que hi ha al repositori, que pot ser més antiga que la publicada. Es pot actualitzar amb `npm run sync-sigac`.
+
+## Cercadors
+
+La publicació automàtica avisa [IndexNow](https://www.indexnow.org) (Bing, Yandex...) només de les pàgines que han canviat. Després de publicar a mà, es pot fer amb `npm run indexnow -- --canvis`, o amb `npm run indexnow` per enviar tot el sitemap.
+
+Les dates de publicació i de modificació dels articles (`datePublished` i `dateModified`) surten de l'historial de git dels fitxers que en tenen el contingut (`scripts/article-dates.js`). Cal, doncs, un clon amb tot l'historial.
