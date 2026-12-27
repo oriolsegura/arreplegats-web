@@ -5,6 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const { getRouteMeta } = require("../src/data/routeMetadata");
+const { articleSources, getRouteDates } = require("./article-dates");
 
 const siteUrl = "https://arreplegats.cat";
 const organizationName = "Arreplegats de la Zona Universitària";
@@ -50,14 +51,7 @@ const publicRoutes = [
 ];
 
 // Pages that Ahrefs classifies as articles: long-form, editorial content.
-const articleRoutes = new Set([
-  "/historia-de-la-colla",
-  "/vida-universitaria",
-  "/llista-de-caps-de-colla",
-  "/llista-de-presidents",
-  "/els-castells-universitaris",
-  "/gralles-i-tabals",
-]);
+const articleRoutes = new Set(Object.keys(articleSources));
 
 function getCastellRoutes() {
   const castellsTop = JSON.parse(fs.readFileSync(castellsTopPath, "utf8"));
@@ -150,6 +144,7 @@ function getArticleSchema(route) {
     mainEntityOfPage: url,
     inLanguage: "ca",
     image: `${siteUrl}/og-image.jpg`,
+    ...getRouteDates(route),
     author: organization,
     publisher: organization,
     isPartOf: { "@id": `${siteUrl}/#website` },
@@ -179,6 +174,7 @@ function addRouteStaticContent(html, route) {
 
 module.exports = {
   addRouteStaticContent,
+  articleRoutes,
   escapeAttribute,
   escapeHtml,
   getArticleSchema,

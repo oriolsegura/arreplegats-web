@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
+          fetch-depth: 0 # les dates dels articles surten de l'historial (scripts/article-dates.js)
 
       - uses: actions/setup-node@v7
         with:
@@ -69,3 +70,8 @@ jobs:
           done
           echo "::error::Al cap de deu minuts, arreplegats.cat encara té les dades de «$publicada»."
           exit 1
+
+      # La web ja està publicada: si IndexNow falla, l'execució no s'ha de donar per fallida
+      - name: Avisa IndexNow de les pàgines que han canviat
+        continue-on-error: true
+        run: npm run indexnow -- --canvis
