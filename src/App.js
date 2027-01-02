@@ -39,7 +39,6 @@ import Penjat from "./pages/Penjat";
 import CastellsGame from "./pages/CastellsGame";
 import Contactar from "./pages/Contactar";
 import BarraLliure from "./pages/BarraLliure";
-import PartsCastell from "./pages/PartsCastell";
 import UnaNitDeMaig from "./pages/UnaNitDeMaig";
 import Palette from "./pages/Palette";
 import NotFound from "./pages/NotFound";
@@ -99,7 +98,6 @@ function App() {
 					<Route path="/penjat/:idx" element={<Penjat />} />
 					<Route path="/contactar" element={<Contactar subject="Subjecte" text="Missatge" />} />
 					<Route path="/barra-lliure" element={<BarraLliure />} />
-					<Route path="/parts-castell" element={<PartsCastell />} />
 					<Route path="/nit-fresca-per-ser-maig" element={<UnaNitDeMaig />} />
 					<Route path="/palette" element={<Palette />} />
 

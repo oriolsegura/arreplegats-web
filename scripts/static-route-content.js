@@ -47,7 +47,6 @@ const publicRoutes = [
   "/memory",
   "/penjat",
   "/contactar",
-  "/parts-castell",
 ];
 
 // Pages that Ahrefs classifies as articles: long-form, editorial content.
